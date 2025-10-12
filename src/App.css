@@ -1,38 +1,183 @@
-.App {
-  text-align: center;
+/* Estilos Generales del Body */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #111827;
+  color: #F9FAFB;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Contenedor Principal de la App */
+.app-container {
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
   min-height: 100vh;
+}
+
+/* Encabezado */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: #A78BFA;
+}
+
+.header p {
+  color: #9CA3AF;
+  margin-top: 0.5rem;
+}
+
+/* Sección del Formulario */
+.form-section {
+  background-color: #1F2937;
+  border-radius: 1rem;
+  border: 1px solid #374151;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.form-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #C4B5FD;
+}
+
+.add-activity-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 1rem;
+}
+
+/* Estilos de Input y Select */
+.form-input,
+.form-select {
+  background-color: #374151;
+  border: 1px solid #4B5563;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
   color: white;
+  font-size: 1rem;
 }
 
-.App-link {
-  color: #61dafb;
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #8B5CF6;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Estilos de Botón */
+.form-button {
+  background-color: #8B5CF6;
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+.form-button:hover {
+  background-color: #7C3AED;
+}
+
+/* Rejilla del Horario */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+/* Tarjeta de Día */
+.day-card {
+  background-color: #1F2937;
+  border-radius: 0.75rem;
+  border: 1px solid #374151;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.day-card h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #C4B5FD;
+  margin: 0 0 1rem 0;
+  border-bottom: 2px solid #374151;
+  padding-bottom: 0.5rem;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.no-tasks {
+  text-align: center;
+  color: #6B7280;
+  padding-top: 1rem;
+}
+
+/* Elemento de Tarea */
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #374151;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.task-text {
+  flex-grow: 1;
+  margin-right: 0.5rem;
+  color: #E5E7EB;
+  word-break: break-word;
+}
+
+.delete-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  color: #F87171;
+}
+
+.delete-button:hover {
+  background-color: #4B5563;
+  color: #EF4444;
+}
+
+/* Media Queries para Diseño Responsivo */
+@media (min-width: 640px) {
+  .app-container { padding: 1.5rem; }
+  .add-activity-form { flex-direction: row; }
+  .form-input { flex-grow: 1; }
+}
+
+@media (min-width: 768px) {
+  .header h1 { font-size: 3rem; }
+  .schedule-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .schedule-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1280px) {
+  .schedule-grid { grid-template-columns: repeat(4, 1fr); }
 }
